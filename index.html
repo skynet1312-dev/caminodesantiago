@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camino de Santiago - Planificador Premium & Guía Personalizada</title>
+  <meta name="description" content="Planifica tu Camino de Santiago de forma interactiva. Calcula etapas personalizadas, descubre albergues y restaurantes, y optimiza tu mochila con la regla del 10% y sonidos atmosféricos relajantes.">
+  
+  <!-- Estilos de la aplicación -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+     NAVBAR / ENCABEZADO SUPERIOR
+     ========================================================================== -->
+  <header class="navbar">
+    <a href="#" class="nav-brand" id="main-logo">
+      <svg class="brand-shell" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50,90 C45,90 32,80 32,70 C32,55 20,45 20,30 C20,15 35,10 50,10 C65,10 80,15 80,30 C80,45 68,55 68,70 C68,80 55,90 50,90 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M50,90 L50,10" stroke="currentColor" stroke-width="3"/>
+        <path d="M50,90 C42,75 35,50 30,30" stroke="currentColor" stroke-width="3"/>
+        <path d="M50,90 C36,70 26,45 22,30" stroke="currentColor" stroke-width="3"/>
+        <path d="M50,90 C58,75 65,50 70,30" stroke="currentColor" stroke-width="3"/>
+        <path d="M50,90 C64,70 74,45 78,30" stroke="currentColor" stroke-width="3"/>
+      </svg>
+      PEREGRINO DIGITAL
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active">Inicio</a></li>
+        <li><a href="#etapas-section" class="nav-link">Etapas</a></li>
+        <li><a href="#planner-section" class="nav-link">Planificador</a></li>
+        <li><a href="#consejos-section" class="nav-link">Experiencias</a></li>
+        <li><a href="#equipaje-section" class="nav-link">Mochila</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==========================================================================
+     HERO / PORTADA CON SELECCIÓN DE CAMINO
+     ========================================================================== -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-subtitle">Planificador Personal de Ruta</div>
+    <h1 class="hero-title">El Camino de Santiago <span>Espera por Ti</span></h1>
+    <p class="hero-desc">
+      Diseña una peregrinación jacobea transformadora y enriquecedora. Explora las rutas más míticas y planifica tus jornadas a tu propio ritmo físico y espiritual.
+    </p>
+
+    <!-- Panel de Selección de Ruta -->
+    <div class="route-selector-container">
+      <div class="selector-label">Elige una Ruta Histórica</div>
+      <div class="route-selector-grid">
+        <button class="selector-btn active" data-route="frances-largo" onclick="setActiveRoute('frances-largo')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Francés Completo
+        </button>
+        <button class="selector-btn" data-route="frances-corto" onclick="setActiveRoute('frances-corto')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Francés Sarria
+        </button>
+        <button class="selector-btn" data-route="portugues" onclick="setActiveRoute('portugues')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Portugués Central
+        </button>
+        <button class="selector-btn" data-route="primitivo" onclick="setActiveRoute('primitivo')">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Camino Primitivo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+     CONTENEDOR DE CONTENIDO PRINCIPAL
+     ========================================================================== -->
+  <main class="container">
+
+    <!-- ==========================================================================
+       SECCIÓN 1: DASHBOARD RESUMEN DE LA RUTA ACTIVA
+       ========================================================================== -->
+    <section class="section" id="resumen-section">
+      <div class="dashboard-grid">
+        
+        <!-- Tarjeta Principal de Información -->
+        <div class="main-card">
+          <div>
+            <span class="route-badge" id="dash-route-badge">Ruta Seleccionada</span>
+            <h2 class="route-title" id="dash-route-title">Cargando Camino...</h2>
+            <p class="route-desc" id="dash-route-desc">Obteniendo detalles históricos y geográficos de la base de datos...</p>
+          </div>
+          
+          <!-- Estadísticas -->
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-label">Distancia</span>
+              <span class="stat-value" id="dash-stat-distance">-- <span>km</span></span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Jornadas Oficiales</span>
+              <span class="stat-value" id="dash-stat-stages">-- <span>etapas</span></span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Dificultad</span>
+              <span class="stat-value" id="dash-stat-difficulty">--</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Altitud Máxima</span>
+              <span class="stat-value" id="dash-stat-elevation">-- <span>m</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Clima / Épocas del Año -->
+        <div class="seasons-card">
+          <h3>
+            <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm-1.06-10.96c.39-.39.39-1.03 0-1.41a.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.01c.39-.39.39-1.03 0-1.41a.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+            Épocas Recomendadas
+          </h3>
+          <div class="seasons-list" id="dash-seasons-list">
+            <!-- Rellenado dinámicamente con app.js -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECCIÓN 2: LÍNEA DE TIEMPO INTERACTIVA DE LAS ETAPAS
+       ========================================================================== -->
+    <section class="section" id="etapas-section">
+      <div class="section-header">
+        <span class="section-subtitle">Guía de Paradas</span>
+        <h2 class="section-title">Etapas y Alojamientos</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Contenedor del Eje y Tarjetas -->
+      <div class="timeline-container" id="stages-timeline-container">
+        <!-- Rellenado dinámicamente con app.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECCIÓN 3: PLANIFICADOR DE ITINERARIO PERSONALIZADO (ALGORITMO KM/DÍA)
+       ========================================================================== -->
+    <section class="section" id="planner-section">
+      <div class="section-header">
+        <span class="section-subtitle">A tu propio ritmo</span>
+        <h2 class="section-title">Calculadora de Itinerario</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="planner-panel">
+        <div class="planner-grid">
+          
+          <!-- Columna Parámetros -->
+          <div class="planner-params">
+            
+            <div class="planner-param-item">
+              <span class="param-label">Camino Elegido</span>
+              <select class="planner-select" id="planner-route-select" onchange="setActiveRoute(this.value)">
+                <option value="frances-largo">Camino Francés (Completo)</option>
+                <option value="frances-corto">Camino Francés (Corto desde Sarria)</option>
+                <option value="portugues">Camino Portugués (Central)</option>
+                <option value="primitivo">Camino Primitivo</option>
+              </select>
+            </div>
+
+            <div class="planner-param-item">
+              <span class="param-label">Etapa de Salida</span>
+              <span class="param-desc">¿Desde dónde inicias a caminar?</span>
+              <select class="planner-select" id="planner-start-select">
+                <!-- Dinámico -->
+              </select>
+            </div>
+
+            <div class="planner-param-item">
+              <span class="param-label">Etapa de Llegada</span>
+              <span class="param-desc">¿Hasta qué tramo planificas esta vez?</span>
+              <select class="planner-select" id="planner-end-select">
+                <!-- Dinámico -->
+              </select>
+            </div>
+
+            <div class="planner-param-item">
+              <span class="param-label">Ritmo de Marcha</span>
+              <span class="param-desc">¿Cuántos kilómetros aproximados deseas caminar por jornada?</span>
+              <div class="range-slider-container">
+                <input type="range" class="range-input" id="planner-pace-range" min="10" max="40" value="20">
+                <div class="range-value-display">
+                  <span class="range-current-value" id="planner-pace-display-val">20 km/día</span>
+                  <span style="font-size: 0.8rem; color: var(--text-muted)">10km - 40km</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="generate-btn" id="planner-generate-btn">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v-2H7v-2h7V9H7V7h7V5h2v12h-2z"/></svg>
+              Calcular Mi Itinerario
+            </button>
+          </div>
+
+          <!-- Columna Resultados del Plan -->
+          <div class="planner-results" id="planner-results-container">
+            <div class="results-placeholder">
+              <svg class="placeholder-shell" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,90 C45,90 32,80 32,70 C32,55 20,45 20,30 C20,15 35,10 50,10 C65,10 80,15 80,30 C80,45 68,55 68,70 C68,80 55,90 50,90 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+              </svg>
+              <p>Define tus etapas y ritmo de marcha deseado, luego pulsa en "Calcular" para agrupar de forma lógica tus jornadas.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECCIÓN 4: TARJETAS DE EXPERIENCIA ENRIQUECEDORA (3D FLIP)
+       ========================================================================== -->
+    <section class="section" id="consejos-section">
+      <div class="section-header">
+        <span class="section-subtitle">Rituales y Sabiduría</span>
+        <h2 class="section-title">Una Experiencia Enriquecedora</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div class="cards-filter-bar">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="preparacion">Preparación</button>
+        <button class="filter-btn" data-filter="fisico">Físico & Salud</button>
+        <button class="filter-btn" data-filter="mistica">Mística & Rituales</button>
+        <button class="filter-btn" data-filter="gastronomia">Gastronomía</button>
+      </div>
+
+      <!-- Grid de Tarjetas 3D -->
+      <div class="cards-grid" id="experience-cards-grid">
+        <!-- Dinámico con app.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+       SECCIÓN 5: EQUIPAJE INTELIGENTE Y REGLA DEL 10%
+       ========================================================================== -->
+    <section class="section" id="equipaje-section">
+      <div class="section-header">
+        <span class="section-subtitle">Menos es Más Libertad</span>
+        <h2 class="section-title">Lista de Equipaje Inteligente</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="packing-grid">
+        
+        <!-- Columna Lista e Ítems -->
+        <div class="packing-list-card">
+          <div class="packing-categories">
+            <button class="packing-tab-btn active" data-cat="todos">Todos</button>
+            <button class="packing-tab-btn" data-cat="equipo">Equipo</button>
+            <button class="packing-tab-btn" data-cat="calzado">Calzado</button>
+            <button class="packing-tab-btn" data-cat="ropa">Ropa</button>
+            <button class="packing-tab-btn" data-cat="higiene">Higiene</button>
+            <button class="packing-tab-btn" data-cat="electrónica">Tecnología</button>
+            <button class="packing-tab-btn" data-cat="docs">Documentos</button>
+          </div>
+
+          <div class="packing-items-container" id="packing-items-container">
+            <!-- Dinámico con app.js -->
+          </div>
+        </div>
+
+        <!-- Columna Calculadora de Carga -->
+        <div class="weight-calc-card">
+          <div>
+            <h3>Tu Carga Corporal</h3>
+            
+            <div class="planner-param-item" style="margin-bottom: 2rem;">
+              <span class="param-label">Tu Peso (kg)</span>
+              <span class="param-desc">Usamos esto para limitar la mochila al 10% de tu peso y prevenir ampollas/lesiones.</span>
+              <input type="number" class="input-user-weight" id="user-weight-input" min="30" max="150" value="70">
+            </div>
+
+            <!-- Dial de Peso -->
+            <div class="weight-display-ring">
+              <span class="total-weight-val" id="total-weight-val">0.0 kg</span>
+              <span class="total-weight-lbl">Peso en Espalda</span>
+            </div>
+
+            <!-- Progreso Límite -->
+            <div class="weight-progress-container">
+              <div class="weight-progress-labels">
+                <span>Límite (10%): <strong id="weight-limit-val">7.0 kg</strong></span>
+                <span id="weight-percentage-val">0%</span>
+              </div>
+              <div class="weight-bar-bg">
+                <div class="weight-bar-fill" id="weight-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caja de Consejos de Carga -->
+          <div class="weight-advice-box" id="weight-advice">
+            Tu mochila está vacía. ¡Empieza a meter equipo marcando las tarjetas!
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+     REPRODUCTOR ATMOSFÉRICO FLOTANTE (WEB AUDIO API SYNTH)
+     ========================================================================== -->
+  <div class="ambient-player-floater">
+    <div class="ambient-status-light" id="ambient-status-light"></div>
+    <div class="ambient-info">
+      <span class="ambient-title">Atmósfera Jacobea</span>
+      <span class="ambient-subtitle" id="ambient-status-text">Pausado</span>
+    </div>
+    <div class="ambient-controls">
+      <!-- Botón General Play/Pause -->
+      <button class="ambient-btn" id="audio-toggle-btn" title="Reproducir/Pausar Atmósfera">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      
+      <!-- Lluvia -->
+      <button class="ambient-btn" id="audio-rain-btn" title="Lluvia de Galicia" style="color: var(--accent-gold);">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 4.9 5.2 4.9 9.1c0 3.2 2.2 5.8 5.1 6.7v6.2c0 .6.4 1 1 1s1-.4 1-1v-6.2c2.9-.9 5.1-3.5 5.1-6.7C17.1 5.2 13.9 2 12 2zm0 12c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/></svg>
+      </button>
+
+      <!-- Pájaros -->
+      <button class="ambient-btn" id="audio-birds-btn" title="Pájaros del Bosque" style="color: var(--accent-gold);">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </button>
+
+      <!-- Campanas -->
+      <button class="ambient-btn" id="audio-bells-btn" title="Campanas de Monasterio" style="color: var(--accent-gold);">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+     FOOTER / PIE DE PÁGINA
+     ========================================================================== -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <svg class="brand-shell" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 28px; height: 28px; display: inline-block;">
+        <path d="M50,90 C45,90 32,80 32,70 C32,55 20,45 20,30 C20,15 35,10 50,10 C65,10 80,15 80,30 C80,45 68,55 68,70 C68,80 55,90 50,90 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+      </svg>
+      EL CAMINO DE SANTIAGO
+    </div>
+    <div class="footer-quote">
+      "El Camino no se anda, se vive. Y no termina en Santiago, allí es donde verdaderamente empieza."
+    </div>
+    <p class="footer-copy">
+      © 2026 Asistente Peregrino Premium - Creado por Jean Idrogo con mística y HSL Glassmorphism. Buen Camino.
+    </p>
+  </footer>
+
+  <!-- Carga de Base de Datos y Lógica de Negocio -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
